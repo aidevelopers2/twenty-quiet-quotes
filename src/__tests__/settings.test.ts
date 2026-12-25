@@ -31,7 +31,7 @@ describe('readSettings', () => {
     expect(readSettings({ QUIET_AFTER_DAYS: '0' }).quietAfterDays).toBe(1);
   });
 
-  it('should allow 0 follow-ups, which switches the app off', () => {
+  it('should allow 0 follow-ups, which switches the daily job off', () => {
     expect(readSettings({ MAX_FOLLOW_UPS: '0' }).maxFollowUps).toBe(0);
   });
 

@@ -8,6 +8,8 @@ Many firms send a quote and never ask about it again. Fill in the day a quote we
 
 ## What it adds to Twenty
 
+![The Quiet quotes view in Twenty with three made-up deals: the day each quote went out, how often it was followed up and when.](docs/quiet-quotes-view.png)
+
 - **Three fields on opportunities**: Quote sent on, Quote follow-ups, Last follow-up on.
 - **A daily job** that creates the tasks and keeps the last two fields up to date.
 - **A "Quiet quotes" view** in the sidebar, with the oldest quotes first.
@@ -52,13 +54,14 @@ In Twenty, open **Settings > Applications > Quiet Quotes**.
 | Setting | Default | What it does |
 | - | - | - |
 | Days before a quote counts as quiet | 7 | Full days since the quote was sent or last followed up, whichever is later. At least 1. |
-| Most follow-ups per quote | 3 | After this many, the app leaves the quote alone. 0 switches it off. |
+| Most follow-ups per quote | 3 | After this many, the app leaves the quote alone. 0 switches the daily job off, and the fields, the view and the widget stay. |
 | Stages that mean the deal is over | Customer, Won, Lost, Closed won, Closed lost | Deals in these stages are never followed up. Change them if your pipeline uses other names. |
 
 ## Good to know
 
 - **You chased the customer yourself?** Change **Last follow-up on**, and the 7 days start again.
 - **You sent a new quote on the same deal?** Change **Quote sent on** and set **Quote follow-ups** back to 0.
+- **Want the email written too?** The [quiet quotes agent](https://github.com/aidevelopers2/quiet-quotes-agent) reads the same three fields, drafts the follow-up and waits for your yes. Set **Most follow-ups per quote** to 0 first. Otherwise this app and the agent both count follow-ups on the same deals.
 - **The job runs once a day**, between 07:00 and 08:00 UTC, so the first task can come up to a day after the 7 days are over.
 - **The widget counts every quote sent at least 7 days ago that is neither won nor lost**, chased or not. It uses the same settings as the daily job.
 - **Running it twice is safe.** A second run on the same day finds nothing to do. If a run breaks off half way, the next one finishes the work without creating a task twice.

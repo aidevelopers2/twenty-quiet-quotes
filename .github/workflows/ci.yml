@@ -1,0 +1,80 @@
+name: CI
+
+on:
+  push:
+    branches:
+      - main
+  pull_request: {}
+
+permissions:
+  contents: read
+
+env:
+  TWENTY_VERSION: latest
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Spawn Twenty test instance
+        id: twenty
+        uses: twentyhq/twenty/.github/actions/spawn-twenty-app-dev-test@main
+        with:
+          twenty-version: ${{ env.TWENTY_VERSION }}
+
+      - name: Enable Corepack
+        run: corepack enable
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: '.nvmrc'
+          cache: yarn
+
+      - name: Install Twenty CLI
+        run: npm install -g twenty@2.75.0
+
+      - name: Install dependencies
+        run: yarn install --immutable
+
+      - name: Lint
+        run: yarn lint
+
+      - name: Typecheck
+        run: yarn typecheck
+
+      - name: Unit tests
+        run: yarn test:unit
+
+      - name: Run integration tests
+        run: yarn test
+        env:
+          TWENTY_API_URL: ${{ steps.twenty.outputs.server-url }}
+          TWENTY_API_KEY: ${{ steps.twenty.outputs.api-key }}
+
+      # The picture is only there to look at, so it never fails the build.
+      - name: Take a screenshot of the Quiet quotes view
+        continue-on-error: true
+        working-directory: ${{ runner.temp }}
+        run: |
+          npm install --no-save playwright-core@1.66.1
+          cp "$GITHUB_WORKSPACE/.github/scripts/take-screenshot.mjs" .
+          node take-screenshot.mjs
+        env:
+          TWENTY_API_URL: ${{ steps.twenty.outputs.server-url }}
+          # The public demo login that every Twenty test instance comes with.
+          DEMO_EMAIL: tim@apple.dev
+          DEMO_PASSWORD: tim@apple.dev
+
+      - name: Upload the screenshot
+        uses: actions/upload-artifact@v4
+        with:
+          name: quiet-quotes-view
+          path: ${{ runner.temp }}/quiet-quotes-view.png
